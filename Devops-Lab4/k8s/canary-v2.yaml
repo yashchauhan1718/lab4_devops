@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: canary-v2
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: canary
+
+  template:
+    metadata:
+      labels:
+        app: canary
+        version: v2
+
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
